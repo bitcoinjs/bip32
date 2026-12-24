@@ -35,6 +35,9 @@ export interface BIP32Interface extends Signer {
     derivePath(path: string): BIP32Interface;
     tweak(t: Uint8Array): Signer;
 }
+export interface BIP32FactoryOptions {
+    skipTestEcc?: boolean;
+}
 export interface BIP32API {
     fromSeed(seed: Uint8Array, network?: Network): BIP32Interface;
     fromBase58(inString: string, network?: Network): BIP32Interface;
@@ -58,5 +61,5 @@ export interface TinySecp256k1Interface {
     xOnlyPointAddTweak?(p: Uint8Array, tweak: Uint8Array): XOnlyPointAddTweakResult | null;
     privateNegate?(d: Uint8Array): Uint8Array;
 }
-export declare function BIP32Factory(ecc: TinySecp256k1Interface): BIP32API;
+export declare function BIP32Factory(ecc: TinySecp256k1Interface, options?: BIP32FactoryOptions): BIP32API;
 export {};

@@ -5,6 +5,21 @@ const { valid, invalid } = fixtures
 import * as ecc from "tiny-secp256k1";
 import * as tools from "uint8array-tools";
 const BIP32 = BIP32Creator(ecc)
+tape('BIP32Factory options - skipTestEcc', (t) => {
+  const failingEcc = {
+    isPoint() {
+      throw new Error('ECC self-test should have been skipped')
+    },
+  }
+
+  t.doesNotThrow(() => BIP32Creator(failingEcc, { skipTestEcc: true }))
+  t.throws(() => BIP32Creator(failingEcc), /ECC self-test should have been skipped/)
+
+  const seed = Buffer.alloc(32, 1)
+  const skipped = BIP32Creator(ecc, { skipTestEcc: true })
+  t.equal(tools.toHex(skipped.fromSeed(seed).publicKey), tools.toHex(BIP32.fromSeed(seed).publicKey))
+  t.end()
+})
 let LITECOIN = {
   wif: 0xb0,
   bip32: {
