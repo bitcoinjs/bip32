@@ -57,6 +57,10 @@ export interface BIP32Interface extends Signer {
   tweak(t: Uint8Array): Signer;
 }
 
+export interface BIP32FactoryOptions {
+  skipTestEcc?: boolean;
+}
+
 export interface BIP32API {
   fromSeed(seed: Uint8Array, network?: Network): BIP32Interface;
   fromBase58(inString: string, network?: Network): BIP32Interface;
@@ -103,8 +107,11 @@ export interface TinySecp256k1Interface {
   privateNegate?(d: Uint8Array): Uint8Array;
 }
 
-export function BIP32Factory(ecc: TinySecp256k1Interface): BIP32API {
-  testEcc(ecc);
+export function BIP32Factory(
+  ecc: TinySecp256k1Interface,
+  options: BIP32FactoryOptions = {},
+): BIP32API {
+  if (!options.skipTestEcc) testEcc(ecc);
 
   const BITCOIN: Network = {
     messagePrefix: '\x18Bitcoin Signed Message:\n',

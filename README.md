@@ -34,5 +34,15 @@ const node = bip32.fromBase58('xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy
 const child = node.derivePath('m/0/0')
 ```
 
+### Skipping the ECC self-test
+
+`BIP32Factory` runs a one-time self-test against the supplied ECC implementation by default. If you have already validated your ECC implementation and need to avoid the extra startup work, you can skip it:
+
+``` javascript
+const bip32 = BIP32Factory(ecc, { skipTestEcc: true })
+```
+
+Only use this option with a trusted, compatible ECC implementation.
+
 ## LICENSE [MIT](LICENSE)
 A derivation (and extraction for modularity) of the `HDWallet`/`HDNode` written and tested by [bitcoinjs-lib](https://github.com/bitcoinjs/bitcoinjs-lib) contributors since 2014.

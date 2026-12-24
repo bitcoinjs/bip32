@@ -11,8 +11,9 @@ const bs58check = {
     encode: (data) => _bs58check.encode(data),
     decode: (str) => _bs58check.decode(str),
 };
-export function BIP32Factory(ecc) {
-    testEcc(ecc);
+export function BIP32Factory(ecc, options = {}) {
+    if (!options.skipTestEcc)
+        testEcc(ecc);
     const BITCOIN = {
         messagePrefix: '\x18Bitcoin Signed Message:\n',
         bech32: 'bc',
